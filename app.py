@@ -16,6 +16,7 @@ def gui_lenh_in(ma_sv, so_trang):
     return True
 def xem_hang_doi():
     tong_trang = 0
+    if not hang_doi: return 0
     for stt, lenh in enumerate(hang_doi, start=1):
         print(f"{stt}. MSSV: {lenh['ma_sv']} - So trang: {lenh['so_trang']}")
         tong_trang += lenh["so_trang"]
