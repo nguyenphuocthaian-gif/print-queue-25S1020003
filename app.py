@@ -22,9 +22,11 @@ def xem_hang_doi():
         tong_trang += lenh["so_trang"]
     return tong_trang
 def in_tiep():
-    
+    global giay_con
     if not hang_doi:
         return -1
     if hang_doi[0]["so_trang"] > giay_con:
         return -1
-    return 0
+    lenh_in = hang_doi.pop(0)
+    giay_con -= lenh_in["so_trang"]
+    return lenh_in["so_trang"] * GIA_TRANG
